@@ -13,15 +13,13 @@ cask "macstats" do
 
   url "https://github.com/laboef1900/macstats/releases/download/v#{version}/macstats-#{version}.dmg"
   name "macstats"
-  desc "Lightweight native macOS menu bar system stats"
+  desc "Lightweight native menu bar system stats"
   homepage "https://github.com/laboef1900/macstats"
 
-  depends_on macos: ">= :tahoe"
   depends_on arch: :arm64
+  depends_on macos: :tahoe
 
   app "macstats.app"
 
-  zap trash: [
-    "~/Library/Application Support/macstats",
-  ]
+  zap trash: "~/Library/Application Support/macstats"
 end
